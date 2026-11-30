@@ -21,6 +21,7 @@
     return;
   }
 
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
   const meses = () => [...new Set([...Object.keys(informe.meses), ...datos.registros.map((r) => r.f.slice(0, 7)), ...Object.keys(datos.recipientes || {})])].sort().reverse();
   const st = { mes: Object.keys(informe.meses).sort().pop(), tab: 'resumen' };
   const delMes = (m) => datos.registros.filter((r) => r.f.slice(0, 7) === m);
@@ -115,6 +116,65 @@
     t.append(th, tb);
   };
 
+  const SVG = 'http://www.w3.org/2000/svg';
+  const nodo = (tag, atr, texto) => { const e = document.createElementNS(SVG, tag); Object.entries(atr || {}).forEach(([k, v]) => e.setAttribute(k, v)); if (texto != null) e.textContent = texto; return e; };
+  const COLORES = ['var(--amalfi-lime-dark)', 'var(--amalfi-teal)', 'var(--amalfi-yellow-deep)', 'var(--amalfi-gray)'];
+
+  const dona = (id, partes, centro, pie) => {
+    const box = $(id); box.replaceChildren();
+    const total = suma(partes, (p) => p.v);
+    if (!total) { box.appendChild(el('p', 'lx-empty', 'Sin datos en este mes.')); return; }
+    const cont = el('div', 'sg-dona'), svg = nodo('svg', { viewBox: '0 0 120 120', role: 'img', 'aria-label': partes.map((p) => `${p.n}: ${p.v}`).join(', ') });
+    let inicio = 0;
+    partes.forEach((p, i) => {
+      const largo = (p.v / total) * 100;
+      const c = nodo('circle', { cx: 60, cy: 60, r: 46, fill: 'none', 'stroke-width': 18, pathLength: 100, 'stroke-dasharray': `${largo} ${100 - largo}`, 'stroke-dashoffset': -inicio, transform: 'rotate(-90 60 60)' });
+      c.style.stroke = COLORES[i];
+      svg.appendChild(c); inicio += largo;
+    });
+    svg.append(nodo('text', { x: 60, y: 60, 'text-anchor': 'middle', class: 'sg-dona-n' }, centro), nodo('text', { x: 60, y: 76, 'text-anchor': 'middle', class: 'sg-dona-p' }, pie));
+    const ley = el('ul', 'sg-leyenda');
+    partes.forEach((p, i) => {
+      const li = el('li'), marca = el('i'); marca.style.background = COLORES[i];
+      li.append(marca, el('span', '', p.n), el('b', '', `${nf.format(p.v)} · ${Math.round((p.v / total) * 100)} %`));
+      ley.appendChild(li);
+    });
+    cont.append(svg, ley); box.appendChild(cont);
+  };
+
+  const area = (id, serie) => {
+    const box = $(id); box.replaceChildren();
+    const claves = Object.keys(serie).sort();
+    if (!claves.length) { box.appendChild(el('p', 'lx-empty', 'Sin datos.')); return; }
+    let s = 0;
+    const puntos = claves.map((k) => ({ k, v: (s += serie[k]) }));
+    const W = 560, Alto = 190, max = s || 1;
+    const x = (i) => (claves.length > 1 ? 24 + (i * (W - 56)) / (claves.length - 1) : W / 2);
+    const y = (v) => 24 + (1 - v / max) * (Alto - 54);
+    const svg = nodo('svg', { viewBox: `0 0 ${W} ${Alto}`, class: 'sg-area', role: 'img', 'aria-label': 'Avance acumulado del año' });
+    const linea = puntos.map((p, i) => `${i ? 'L' : 'M'}${x(i)},${y(p.v)}`).join(' ');
+    svg.appendChild(nodo('path', { d: `${linea} L${x(puntos.length - 1)},${Alto - 30} L${x(0)},${Alto - 30} Z`, class: 'sg-area-fondo' }));
+    svg.appendChild(nodo('path', { d: linea, class: 'sg-area-linea' }));
+    puntos.forEach((p, i) => {
+      const c = nodo('circle', { cx: x(i), cy: y(p.v), r: p.k === st.mes ? 5 : 3.5, class: 'sg-area-punto' });
+      c.appendChild(nodo('title', {}, `${nombreMes(p.k)}: ${nf.format(p.v)}`));
+      svg.append(c, nodo('text', { x: x(i), y: y(p.v) - 9, 'text-anchor': 'middle', class: 'sg-area-v' }, nf.format(p.v)), nodo('text', { x: x(i), y: Alto - 12, 'text-anchor': 'middle', class: 'sg-area-m' }, mesCorto(p.k)));
+    });
+    box.appendChild(svg);
+  };
+
+  const heroes = (items) => {
+    const box = $('#heroes'); box.replaceChildren();
+    items.forEach(([clase, titulo, valor, detalle, sello]) => {
+      const c = el('article', 'sg-hero ' + clase);
+      c.append(el('small', '', titulo), el('strong', '', valor), el('span', '', detalle));
+      if (sello) c.appendChild(el('em', '', sello));
+      box.appendChild(c);
+    });
+  };
+
+  const mejor = (lista, valor) => lista.reduce((a, b) => (a == null || valor(b) > valor(a) ? b : a), null);
+
   const dibujar = () => {
     const m = st.mes, ind = indicadores(m), filas = delMes(m);
     const conMeta = ind.metas.filter((x) => x.meta);
@@ -133,18 +193,59 @@
     $('#take').textContent = `${nombreMes(m).replace(/^./, (c) => c.toUpperCase())}: ${nf.format(personas)} personas intervenidas en ${nf.format(intervenciones)} intervenciones y ${nf.format(ind.plastico)} kg de material recolectado.`;
     $('#f-fuente').textContent = ind.fuente;
 
-    kpis('#kpis', [
-      ['Personas intervenidas', nf.format(personas), 'en el mes'],
-      ['Acumulado del año', nf.format(acumulado), `personas, enero a ${MESES[+m.slice(5) - 1]}`],
-      ['Intervenciones', nf.format(intervenciones), 'realizadas en el mes'],
-      ['Metas cumplidas', conMeta.length ? `${cumplidas} de ${conMeta.length}` : '—', 'actividades con meta programada'],
-      ['Ejecución frente a lo programado', ejecucion, programadas ? `${nf.format(hechas)} ejecutadas de ${nf.format(programadas)}` : 'sin metas en el mes'],
-      ['Material recolectado', nf.format(ind.plastico) + ' kg', 'plástico rígido y jornadas'],
-      ['Recipientes entregados', nf.format(recipientes), `en ${anio}`],
+    const nombre = MESES[+m.slice(5) - 1];
+    const delAnio = (serie) => Object.fromEntries(Object.entries(serie).filter(([k]) => k.startsWith(anio) && k <= m));
+    const serie = delAnio(personasMes()), serieReci = delAnio(recipientesPorMes());
+    const claves = Object.keys(serie).sort();
+    const anterior = claves[claves.indexOf(m) - 1];
+    const variacion = anterior && serie[anterior] ? Math.round(((personas - serie[anterior]) / serie[anterior]) * 100) : null;
+    const mesPico = mejor(claves, (k) => serie[k]);
+    const promedioMes = claves.length ? acumulado / claves.length : 0;
+    const clavesReci = Object.keys(serieReci);
+    const picoReci = mejor(clavesReci, (k) => serieReci[k]);
+    const conGente = ind.personas.filter((p) => totalPersonas(p) > 0);
+    const convocatoria = mejor(conGente, totalPersonas);
+    const superadas = conMeta.filter((x) => x.ejecutado > x.meta).length;
+    const ejecutadas = suma(ind.metas, (x) => x.ejecutado);
+    const adicionales = suma(ind.metas.filter((x) => !x.meta), (x) => x.ejecutado);
+    const inf = informe.meses[m];
+    const actividades = inf ? inf.fichas.length : filas.length;
+    const fotosMes = inf ? suma(inf.fichas, (f) => f.fotos.length) : suma(filas, (r) => r.fotos.length);
+
+    heroes([
+      ['verde', 'Personas intervenidas', nf.format(personas), `en ${nombre}`, variacion == null ? '' : `${variacion >= 0 ? '▲' : '▼'} ${nf.format(Math.abs(variacion))} % frente a ${MESES[+anterior.slice(5) - 1]}`],
+      ['turquesa', 'Metas cumplidas', conMeta.length ? `${cumplidas} de ${conMeta.length}` : '—', 'actividades con meta programada', conMeta.length ? `${Math.round((cumplidas / conMeta.length) * 100)} % de las metas` : ''],
+      ['amarillo', 'Ejecución frente a lo programado', ejecucion, programadas ? `${nf.format(hechas)} ejecutadas de ${nf.format(programadas)} programadas` : 'sin metas en el mes', superadas ? `${superadas} metas superadas` : ''],
+      ['gris', 'Material recolectado', nf.format(ind.plastico) + ' kg', 'plástico rígido y jornadas', ''],
     ]);
 
-    const filasMeta = conMeta.map((x) => ({ n: x.actividad, v: pct(x), t: pct(x) + ' %' }));
+    kpis('#kpis', [
+      ['Acumulado del año', nf.format(acumulado), `personas, enero a ${nombre}`],
+      ['Promedio mensual', nf.format(Math.round(promedioMes)), 'personas por mes'],
+      ['Mes de mayor cobertura', mesPico ? cap(MESES[+mesPico.slice(5) - 1]) : '—', mesPico ? `${nf.format(serie[mesPico])} personas` : ''],
+      ['Actividades del mes', nf.format(actividades), 'con registro de desarrollo'],
+      ['Intervenciones', nf.format(intervenciones), 'realizadas en el mes'],
+      ['Personas por intervención', intervenciones ? nf.format(personas / intervenciones) : '—', 'promedio del mes'],
+      ['Mayor convocatoria', convocatoria ? nf.format(totalPersonas(convocatoria)) : '—', convocatoria ? convocatoria.actividad : 'personas'],
+      ['Niños y jóvenes', hayEdades && personas ? Math.round((jovenes / personas) * 100) + ' %' : '—', hayEdades ? `${nf.format(jovenes)} personas` : 'del público atendido'],
+      ['Actividades adicionales', nf.format(adicionales), 'fuera de la programación'],
+      ['Recipientes del año', nf.format(recipientes), `entregados en ${anio}`],
+      ['Promedio de recipientes', clavesReci.length ? nf.format(recipientes / clavesReci.length) : '—', 'entregados por mes'],
+      ['Evidencia fotográfica', nf.format(fotosMes), 'fotografías del mes'],
+    ]);
+
+    dona('#d-publico', hayEdades ? [{ n: 'Personas adultas', v: adultos }, { n: 'Niños y jóvenes', v: jovenes }] : [], nf.format(personas), 'personas');
+    dona('#d-metas', conMeta.length ? [
+      { n: 'Superadas', v: superadas }, { n: 'Cumplidas al 100 %', v: cumplidas - superadas }, { n: 'En avance', v: conMeta.length - cumplidas },
+    ] : [], conMeta.length ? Math.round((cumplidas / conMeta.length) * 100) + ' %' : '', 'cumplidas');
+    dona('#d-ejec', ejecutadas ? [{ n: 'Programadas', v: ejecutadas - adicionales }, { n: 'Adicionales', v: adicionales }] : [], nf.format(ejecutadas), 'ejecutadas');
+
+    const filasMeta = conMeta.map((x) => ({ n: x.actividad, v: pct(x), t: pct(x) + ' %' })).sort((a, b) => b.v - a.v);
     barras('#res-metas', filasMeta, '', 'Sin metas programadas en este mes.');
+    barras('#res-convocatoria', conGente.slice().sort((a, b) => totalPersonas(b) - totalPersonas(a)).map((p) => ({ n: p.actividad, v: totalPersonas(p) })), 'teal');
+    barras('#res-interv', ind.personas.filter((p) => p.intervenciones).slice().sort((a, b) => b.intervenciones - a.intervenciones).map((p) => ({ n: p.actividad, v: p.intervenciones })), 'amarillo');
+    columnas('#res-reci', serieReci);
+    area('#res-acumulado', serie);
     barras('#g-metas', filasMeta, '', 'Sin metas programadas en este mes.');
     columnas('#res-personas', personasMes());
     columnas('#g-per-mes', personasMes());
@@ -154,6 +255,8 @@
       ['Actividades ejecutadas', nf.format(suma(ind.metas, (x) => x.ejecutado)), 'incluye las no programadas'],
       ['Metas cumplidas', conMeta.length ? `${cumplidas} de ${conMeta.length}` : '—', '100 % o más'],
       ['Ejecución', ejecucion, 'sobre lo programado'],
+      ['Metas superadas', nf.format(superadas), 'más del 100 %'],
+      ['Actividades adicionales', nf.format(adicionales), 'fuera de la programación'],
     ]);
     tabla('#tb-metas', [
       { h: 'Actividad', l: 1, wrap: 1, f: (x) => x.actividad },
@@ -167,6 +270,8 @@
       ['Personas adultas', hayEdades ? nf.format(adultos) : '—', 'capacitadas'],
       ['Niños y jóvenes', hayEdades ? nf.format(jovenes) : '—', 'capacitados'],
       ['Promedio por intervención', intervenciones ? nf.format(personas / intervenciones) : '—', 'personas'],
+      ['Mayor convocatoria', convocatoria ? nf.format(totalPersonas(convocatoria)) : '—', convocatoria ? convocatoria.actividad : ''],
+      ['Acumulado del año', nf.format(acumulado), `enero a ${nombre}`],
     ]);
     barras('#g-per-act', ind.personas.filter((p) => totalPersonas(p) > 0).sort((a, b) => totalPersonas(b) - totalPersonas(a)).map((p) => ({ n: p.actividad, v: totalPersonas(p) })), 'teal');
     tabla('#tb-personas', [
@@ -180,6 +285,8 @@
       ['Material recolectado', nf.format(ind.plastico) + ' kg', 'en el mes'],
       ['Recipientes del mes', reci != null ? nf.format(reci) : '—', 'entregados'],
       ['Recipientes del año', nf.format(recipientes), anio],
+      ['Promedio mensual', clavesReci.length ? nf.format(recipientes / clavesReci.length) : '—', 'recipientes por mes'],
+      ['Mes de mayor entrega', picoReci && serieReci[picoReci] ? cap(MESES[+picoReci.slice(5) - 1]) : '—', picoReci && serieReci[picoReci] ? `${nf.format(serieReci[picoReci])} recipientes` : ''],
     ]);
     columnas('#g-reci', recipientesPorMes());
     columnas('#g-kg', kgMes());
@@ -205,6 +312,14 @@
     pintarGaleria(m, filas);
   };
 
+  const ampliar = (f) => { $('#lb-img').src = f.u; $('#lb-img').alt = f.cap; $('#lb-cap').textContent = f.cap; $('#lb').hidden = false; };
+  const foto = (f) => {
+    const b = el('button', 'lx-ph'), img = el('img'); b.type = 'button'; img.src = f.u; img.alt = f.cap; img.loading = 'lazy';
+    b.append(img, el('span', '', f.cap));
+    b.addEventListener('click', () => ampliar(f));
+    return b;
+  };
+
   const pintarGaleria = async (m, filas) => {
     const grupos = informe.meses[m]
       ? informe.meses[m].fichas.map((f) => ({ rutas: f.fotos, cap: f.nombre }))
@@ -213,13 +328,15 @@
     if (m !== st.mes) return;
     const gal = $('#gal'); gal.replaceChildren();
     const fotos = listas.flat();
-    if (!fotos.length) gal.appendChild(el('p', 'lx-empty', 'Las fotografías de las actividades se muestran aquí a medida que se registran en la aplicación.'));
-    fotos.forEach((f) => {
-      const b = el('button', 'lx-ph'), img = el('img'); b.type = 'button'; img.src = f.u; img.alt = f.cap; img.loading = 'lazy';
-      b.append(img, el('span', '', f.cap));
-      b.addEventListener('click', () => { $('#lb-img').src = f.u; $('#lb-img').alt = f.cap; $('#lb-cap').textContent = f.cap; $('#lb').hidden = false; });
-      gal.appendChild(b);
-    });
+    const vacio = () => el('p', 'lx-empty', 'Las fotografías de las actividades se muestran aquí a medida que se registran en la aplicación.');
+    if (!fotos.length) gal.appendChild(vacio());
+    fotos.forEach((f) => gal.appendChild(foto(f)));
+    // Mosaico del resumen: primero una foto de cada actividad y luego las siguientes.
+    const varias = [];
+    for (let i = 0; varias.length < Math.min(12, fotos.length); i++) listas.forEach((l) => { if (l[i] && varias.length < 12) varias.push(l[i]); });
+    const mos = $('#mosaico'); mos.replaceChildren();
+    if (!varias.length) mos.appendChild(vacio());
+    varias.forEach((f) => mos.appendChild(foto(f)));
   };
 
   const TABS = [['resumen', 'Resumen'], ['metas', 'Cumplimiento de metas'], ['personas', 'Personas intervenidas'], ['aprovechamiento', 'Aprovechamiento y recipientes'], ['registro', 'Registro de actividades'], ['fotos', 'Fotos']];
@@ -238,6 +355,7 @@
     $('#f-mes').value = st.mes;
   };
   $('#f-mes').addEventListener('change', (e) => { st.mes = e.target.value; dibujar(); });
+  $('#ver-fotos').addEventListener('click', () => { abrir('fotos'); window.scrollTo(0, 0); });
   $('#lb-x').addEventListener('click', () => { $('#lb').hidden = true; });
 
   $('#btn-informe').addEventListener('click', async (e) => {
