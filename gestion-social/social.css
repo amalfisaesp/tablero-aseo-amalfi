@@ -84,3 +84,12 @@ body { background: linear-gradient(180deg, #f3f8ec 0%, var(--neutral-25) 320px) 
   .lx .sg-dona { flex-direction: column; align-items: stretch; }
   .lx .sg-dona svg { align-self: center; }
 }
+
+/* ---- Vista incrustada en Looker ---- */
+body.sg-looker { background: #fff; }
+body.sg-looker .lx-hd, body.sg-looker .lx-swoosh, body.sg-looker .lx-tabs, body.sg-looker .lx-foot,
+body.sg-looker #ver-fotos, body.sg-looker #btn-informe { display: none; }
+body.sg-looker .lx#lx-dash { max-width: none; padding: 6px 10px 10px; }
+body.sg-looker .lx .lx-gbar { margin-bottom: 12px; padding: 8px 14px; align-items: center; }
+body.sg-looker .lx .lx-gbar .lx-fnote { margin-left: auto; }
+body.sg-looker .lx .sg-mosaico { grid-template-columns: repeat(6, minmax(0, 1fr)); }

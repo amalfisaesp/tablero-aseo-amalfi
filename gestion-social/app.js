@@ -373,6 +373,9 @@
     }
   });
 
+  // Vista para la hoja de Looker (?vista=looker): solo el resumen, sin encabezado ni pestañas.
+  if (new URLSearchParams(location.search).get('vista') === 'looker') document.body.classList.add('sg-looker');
+
   llenarMeses(); abrir('resumen'); dibujar();
 
   // Registros en línea: se activan al publicar el servidor de datos.
