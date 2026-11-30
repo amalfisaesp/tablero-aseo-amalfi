@@ -23,7 +23,10 @@
 
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
   const meses = () => [...new Set([...Object.keys(informe.meses), ...datos.registros.map((r) => r.f.slice(0, 7)), ...Object.keys(datos.recipientes || {})])].sort().reverse();
-  const st = { mes: Object.keys(informe.meses).sort().pop(), tab: 'resumen' };
+  const hoy = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; };
+  // Una fecha digitada en el futuro no debe adelantar el tablero.
+  const masReciente = () => meses().find((m) => m <= hoy()) || meses()[0];
+  const st = { mes: null, elegido: false, tab: 'resumen' };
   const delMes = (m) => datos.registros.filter((r) => r.f.slice(0, 7) === m);
 
   // Indicadores de un mes, venga la cifra del informe o de la aplicación.
@@ -190,7 +193,7 @@
     const reci = recipientesPorMes()[m];
     const ejecucion = programadas ? Math.round((hechas / programadas) * 100) + ' %' : '—';
 
-    $('#take').textContent = `${nombreMes(m).replace(/^./, (c) => c.toUpperCase())}: ${nf.format(personas)} personas intervenidas en ${nf.format(intervenciones)} intervenciones y ${nf.format(ind.plastico)} kg de material recolectado.`;
+    $('#take').textContent = `${nombreMes(m).replace(/^./, (c) => c.toUpperCase())}: ${nf.format(personas)} personas intervenidas en ${nf.format(intervenciones)} ${intervenciones === 1 ? 'intervención' : 'intervenciones'} y ${nf.format(ind.plastico)} kg de material recolectado.`;
     $('#f-fuente').textContent = ind.fuente;
 
     const nombre = MESES[+m.slice(5) - 1];
@@ -351,10 +354,11 @@
     $('#tabs').appendChild(b);
   });
   const llenarMeses = () => {
+    if (!st.elegido || !meses().includes(st.mes)) { st.mes = masReciente(); st.elegido = false; }
     $('#f-mes').replaceChildren(...meses().map((m) => new Option(nombreMes(m), m)));
     $('#f-mes').value = st.mes;
   };
-  $('#f-mes').addEventListener('change', (e) => { st.mes = e.target.value; dibujar(); });
+  $('#f-mes').addEventListener('change', (e) => { st.mes = e.target.value; st.elegido = st.mes !== masReciente(); dibujar(); });
   $('#ver-fotos').addEventListener('click', () => { abrir('fotos'); window.scrollTo(0, 0); });
   $('#lb-x').addEventListener('click', () => { $('#lb').hidden = true; });
 
@@ -378,14 +382,34 @@
 
   llenarMeses(); abrir('resumen'); dibujar();
 
-  // Registros en línea: se activan al publicar el servidor de datos.
+  // Datos en línea: se consultan al abrir, cada minuto y al volver a la pestaña.
+  // ?refresh=<milisegundos> acorta el intervalo para pruebas (mínimo 10 s).
   if (window.AMALFI_SOCIAL_API) {
+    const cada = Math.max(10000, Number(new URLSearchParams(location.search).get('refresh')) || 60 * 1000);
+    const estado = (texto, falla) => { const s = $('#f-estado'); s.textContent = texto; s.classList.toggle('falla', !!falla); };
+    const hora = () => new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
+    let firma = null, ocupado = false, ultima = 0, correcta = '';
     const traer = async () => {
+      if (ocupado) return;
+      ocupado = true;
+      const control = new AbortController(), limite = setTimeout(() => control.abort(), 45000);
       try {
-        const r = await fetch(window.AMALFI_SOCIAL_API + '?api=call&fn=getSocialData&args=%5B%5D', { credentials: 'omit' }).then((x) => x.json());
-        if (r.ok && r.data) { datos = r.data; llenarMeses(); dibujar(); }
-      } catch (e) { console.warn('No se pudo actualizar', e); }
+        const r = await fetch(window.AMALFI_SOCIAL_API + '?api=call&fn=getSocialData&args=%5B%5D', { credentials: 'omit', cache: 'no-store', signal: control.signal }).then((x) => x.json());
+        if (!r.ok || !r.data) throw new Error(r.error || 'sin datos');
+        const nueva = JSON.stringify(r.data);
+        if (nueva !== firma) { firma = nueva; datos = r.data; llenarMeses(); dibujar(); }
+        correcta = hora();
+        estado('Datos al día · consultado a las ' + correcta);
+      } catch (e) {
+        console.warn('No se pudo actualizar', e);
+        estado(correcta ? 'Sin conexión · últimos datos de las ' + correcta : 'Conectando con la base de datos…', true);
+      } finally {
+        clearTimeout(limite); ocupado = false; ultima = Date.now();
+      }
     };
-    traer(); setInterval(() => { if (document.visibilityState === 'visible') traer(); }, 5 * 60 * 1000);
+    estado('Conectando con la base de datos…');
+    traer();
+    setInterval(() => { if (document.visibilityState === 'visible') traer(); }, cada);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - ultima > 10000) traer(); });
   }
 })();

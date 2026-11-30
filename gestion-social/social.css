@@ -93,3 +93,8 @@ body.sg-looker .lx#lx-dash { max-width: none; padding: 6px 10px 10px; }
 body.sg-looker .lx .lx-gbar { margin-bottom: 12px; padding: 8px 14px; align-items: center; }
 body.sg-looker .lx .lx-gbar .lx-fnote { margin-left: auto; }
 body.sg-looker .lx .sg-mosaico { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
+.lx .sg-estado { font-size: 12px; font-weight: 700; color: var(--amalfi-lime-dark); align-self: center; }
+.lx .sg-estado:empty { display: none; }
+.lx .sg-estado::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: currentColor; margin-right: 6px; }
+.lx .sg-estado.falla { color: #a86b00; }
