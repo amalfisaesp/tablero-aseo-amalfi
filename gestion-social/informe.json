@@ -1,0 +1,372 @@
+{
+ "meses": {
+  "2026-09": {
+   "fuente": "Informe de Gestión de septiembre de 2026",
+   "plasticoKg": 172,
+   "metas": [
+    {
+     "actividad": "Socialización de servicios mediante visitas puerta a puerta",
+     "meta": 2,
+     "ejecutado": 3
+    },
+    {
+     "actividad": "Siembra y mantenimiento de árboles",
+     "meta": 2,
+     "ejecutado": 3
+    },
+    {
+     "actividad": "Encuentros con el semillero ecológico",
+     "meta": 2,
+     "ejecutado": 1
+    },
+    {
+     "actividad": "Seguimiento de rutas selectivas y de puntos críticos",
+     "meta": 3,
+     "ejecutado": 4
+    },
+    {
+     "actividad": "Capacitación en uso eficiente y ahorro del papel",
+     "meta": 1,
+     "ejecutado": 1
+    },
+    {
+     "actividad": "Programa El Magazín",
+     "meta": null,
+     "ejecutado": 1
+    },
+    {
+     "actividad": "Caminata ecológica y visita guiada al relleno sanitario",
+     "meta": 1,
+     "ejecutado": 1
+    },
+    {
+     "actividad": "Divulgación del proyecto de plástico rígido y fenómeno del Niño",
+     "meta": 2,
+     "ejecutado": 4
+    },
+    {
+     "actividad": "Cine al barrio",
+     "meta": 1,
+     "ejecutado": 1
+    },
+    {
+     "actividad": "Capacitación a entidades públicas y privadas en manejo de residuos",
+     "meta": 1,
+     "ejecutado": 1
+    },
+    {
+     "actividad": "Descentralización de servicios",
+     "meta": null,
+     "ejecutado": 1
+    }
+   ],
+   "personas": [
+    {
+     "actividad": "Visitas puerta a puerta (Carrera Herrán, Calle Juan del Corral y comercio)",
+     "adultos": 49,
+     "jovenes": 0,
+     "intervenciones": 2
+    },
+    {
+     "actividad": "Encuentros con el semillero ecológico",
+     "adultos": 0,
+     "jovenes": 5,
+     "intervenciones": 1
+    },
+    {
+     "actividad": "Seguimiento de rutas selectivas y puntos críticos",
+     "adultos": 0,
+     "jovenes": 0,
+     "intervenciones": 4
+    },
+    {
+     "actividad": "Uso eficiente y ahorro del papel (personal administrativo)",
+     "adultos": 17,
+     "jovenes": 0,
+     "intervenciones": 1
+    },
+    {
+     "actividad": "Programa El Magazín",
+     "adultos": 0,
+     "jovenes": 0,
+     "intervenciones": 1
+    },
+    {
+     "actividad": "Caminata ecológica y visita guiada al relleno sanitario",
+     "adultos": 15,
+     "jovenes": 0,
+     "intervenciones": 1
+    },
+    {
+     "actividad": "Divulgación de plástico rígido y fenómeno del Niño en I.E.",
+     "adultos": 6,
+     "jovenes": 95,
+     "intervenciones": 4
+    },
+    {
+     "actividad": "Cine al barrio, sector Villa Delfina",
+     "adultos": 8,
+     "jovenes": 23,
+     "intervenciones": 1
+    },
+    {
+     "actividad": "Capacitación a entidades públicas y privadas",
+     "adultos": 30,
+     "jovenes": 0,
+     "intervenciones": 1
+    },
+    {
+     "actividad": "Descentralización de servicios, vereda La Manguita",
+     "adultos": 142,
+     "jovenes": 0,
+     "intervenciones": 1
+    },
+    {
+     "actividad": "Recolección de plástico rígido en instituciones educativas",
+     "adultos": 0,
+     "jovenes": 0,
+     "intervenciones": 4
+    }
+   ],
+   "fichas": [
+    {
+     "fecha": "01-03-08 septiembre 2026",
+     "lugar": "Carrera Herrán y Calle Juan del Corral y comercio",
+     "nombre": "Socialización de servicios mediante visitas puerta a puerta",
+     "poblacion": "25 comerciantes y 24 usuarios",
+     "metas": "Durante el mes de septiembre del año 2026, se contempló la meta de realizar 2 Socialización de servicios mediante visitas puerta a puerta en diferentes sectores del municipio, de los cuales se realizó 3, es decir que se cumplió con el 150% de lo planificado.",
+     "objetivo": "Fortalecer la cultura ciudadana en los diferentes sectores del municipio de Amalfi mediante la sensibilización sobre el adecuado manejo y disposición de los residuos sólidos, dando a conocer las rutas y frecuencias de recolección para contribuir a la disminución de los puntos críticos.",
+     "metodologia": "La actividad se desarrolló mediante visitas y sensibilización puerta a puerta en diferentes sectores del municipio. Se dialogó directamente con la comunidad, brindando información clara y precisa.",
+     "desarrollo": "Se realizó sensibilización sobre los servicios de aseo en diferentes sectores del municipio de Amalfi, promoviendo una cultura ciudadana basada en el adecuado manejo y disposición de los residuos sólidos. Asimismo, se dieron a conocer las rutas y frecuencias de recolección, la correcta programación y presentación de los residuos especiales, y la ruta establecida para los residuos sólidos comerciales, con el propósito de mejorar el manejo de los residuos y contribuir a disminuir los puntos críticos en el municipio.",
+     "materiales": "Listado de asistencia y Registro fotográfico",
+     "observaciones": "Durante las visitas se evidenció la importancia de continuar realizando estas actividades de manera frecuente en los diferentes sectores del municipio.",
+     "num": "01",
+     "fotos": [
+      "fotos_informe/2026-09_01_1.jpg",
+      "fotos_informe/2026-09_01_2.jpg",
+      "fotos_informe/2026-09_01_3.jpg"
+     ]
+    },
+    {
+     "fecha": "02-09-30 de septiembre 2026",
+     "lugar": "Parque Automotor",
+     "nombre": "Siembra y mantenimiento de árboles",
+     "poblacion": "16 colaboradores",
+     "metas": "Durante el mes de septiembre del año 2026, se contempló la meta de realizar 2 mantenimiento y siembra de árboles, de los cuales se realizó 3, es decir que se cumplió con el 150% de lo planificado.",
+     "objetivo": "Contribuir al cuidado y conservación de las zonas verdes mediante el mantenimiento de los árboles existentes y la siembra de nuevas especies adecuadas para las condiciones del municipio.",
+     "metodologia": "Se realizaron labores de limpieza, plateo y abonado de los árboles existentes, y se sembraron nuevas especies adecuadas al clima y al terreno del parque Automotor.",
+     "desarrollo": "Se realizó mantenimiento de los árboles ubicados en la Acequia y en el parque Automotor, incluyendo actividades de abonado, limpieza y plateo. Además, en el parque Automotor se llevó a cabo la siembra de diferentes especies de árboles, seleccionadas de acuerdo con las condiciones del clima y del terreno del sector.",
+     "materiales": "Abono, Herramientas, Diferentes especies de árboles y Mano de obra",
+     "observaciones": "",
+     "num": "02",
+     "fotos": [
+      "fotos_informe/2026-09_02_1.jpg",
+      "fotos_informe/2026-09_02_2.jpg"
+     ]
+    },
+    {
+     "fecha": "05 de septiembre 2026",
+     "lugar": "Municipio de Amalfi",
+     "nombre": "Encuentros con el semillero ecológico",
+     "poblacion": "5 integrantes",
+     "metas": "Durante el mes de septiembre del año 2026, se contempló la meta de realizar 2 encuentros con el semillero ecológico Renacer, de los cuales se realizó 1, es decir que se cumplió con el 50% de lo planificado.",
+     "objetivo": "Sensibilizar a los niños y niñas sobre la importancia de cuidar el agua, evitar la contaminación por residuos plásticos y proteger las especies marinas.",
+     "metodologia": "Se realizó una charla corta sobre el cuidado del agua y la contaminación, seguida de una actividad práctica en la que los niños y niñas elaboraron un mar en 3D con diferentes especies marinas.",
+     "desarrollo": "Durante la actividad se habló sobre la importancia de cuidar el agua y proteger las especies que viven en ella. Se explicó cómo la contaminación, especialmente por los residuos plásticos, afecta el mar y pone en peligro la vida de muchas especies marinas. Para reforzar el tema, los niños y las niñas del semillero Renacer realizaron una representación del mar en 3D, en la que incluyeron diferentes especies marinas. Esta actividad permitió aprender de manera creativa sobre el cuidado del agua, la importancia de no arrojar basura y la necesidad de proteger los ecosistemas marinos.",
+     "materiales": "Registro fotográfico y Material didáctico",
+     "observaciones": "La actividad permitió la participación activa de los niños y niñas, quienes demostraron interés por conocer y aprender sobre el cuidado del agua y las especies marinas.",
+     "num": "03",
+     "fotos": [
+      "fotos_informe/2026-09_03_1.jpg",
+      "fotos_informe/2026-09_03_2.jpg"
+     ]
+    },
+    {
+     "fecha": "08,11, 22 y 23 de septiembre de 2026",
+     "lugar": "Municipio Amalfi",
+     "nombre": "Seguimiento rutas selectivas de recolección como: comercial, orgánicos y habitual y de Seguimiento de puntos críticos",
+     "poblacion": "Comunidad Amalfitana",
+     "metas": "Durante el mes de septiembre del año 2026, se contempló la meta de realizar 3 seguimientos de las diferentes rutas recolección de los residuos sólidos y puntos críticos. De los cuales se realizaron 4, es decir que se cumplió con el 133% de lo planificado.",
+     "objetivo": "Analizar mediante los seguimientos en campo, el nivel de apropiación y cumplimiento de la comunidad frente a la adecuada separación de residuos sólidos en la fuente y la disposición de los mismos conforme a los horarios y rutas de recolección establecidos, con el fin de identificar oportunidades de mejora en la prestación del servicio público de aseo, como también seguir sembrando conciencia ambiental a los usuarios y comunidad en general.",
+     "metodologia": "El seguimiento se realiza mediante recorridos en campo, aplicando observación directa para evaluar la adecuada separación de residuos sólidos en la fuente y el cumplimiento de los horarios y rutas de recolección por parte de la comunidad. También, se analizan las condiciones de disposición de los residuos y la prestación del servicio, con el fin de identificar aspectos a mejorar y fortalecer la gestión del servicio público de aseo.",
+     "desarrollo": "Desde la empresa Amalfi S.A. por medio del Área Educativa, se realizan seguimientos a las diferentes rutas de recolección con el propósito de verificar la adecuada clasificación y disposición de los residuos sólidos y contribuir a la prestación de un buen servicio. Estos seguimientos se realizan mediante recorridos y observación directa en los diferentes sectores del municipio. En la ruta de residuos sólidos orgánicos se lleva a cabo un registro de las canecas, recipientes y bolsas utilizadas, con el fin de verificar la correcta separación y aprovechamiento de estos residuos. En el sector comercial se realizan recorridos en bicicleta para observar si los usuarios presentan los residuos en los días y horarios establecidos y si realizan una adecuada clasificación en la fuente. De igual manera, se acompaña el recorrido de la ruta habitual de recolección, observando las condiciones en que son presentados los residuos, el uso adecuado de los recipientes y el cumplimiento de los horarios establecidos. También se realiza seguimiento a los puntos críticos mediante recorridos por los diferentes sectores identificados, tomando evidencias fotográficas de las condiciones encontradas. Esta información permite comparar los resultados con seguimientos anteriores, identificar situaciones que requieren atención y fortalecer las acciones de sensibilización y educación ambiental con la comunidad.",
+     "materiales": "Registro fotográfico y Formato de seguimiento",
+     "observaciones": "Se evidenció una participación parcial de la comunidad en la adecuada separación y disposición de los residuos, especialmente en algunos sectores donde aún se presentan incumplimientos en los horarios y manejo de los residuos.",
+     "num": "04",
+     "fotos": [
+      "fotos_informe/2026-09_04_1.jpg",
+      "fotos_informe/2026-09_04_2.jpg",
+      "fotos_informe/2026-09_04_3.jpg",
+      "fotos_informe/2026-09_04_4.jpg",
+      "fotos_informe/2026-09_04_5.jpg",
+      "fotos_informe/2026-09_04_6.jpg"
+     ]
+    },
+    {
+     "fecha": "14 de septiembre 2026",
+     "lugar": "Auditorio Amalfi S.A",
+     "nombre": "Capacitación en el Uso eficiente y ahorro del papel personal administrativo Amalfi S.A",
+     "poblacion": "17 asistentes",
+     "metas": "Durante el mes de septiembre del 2026 se contempló la meta de realizar 1 Capacitación en el Uso eficiente y ahorro del papel, de los cuales se realizó 1, es decir que se cumplió con el 100% de lo planificado.",
+     "objetivo": "Sensibilizar al personal administrativo sobre el uso responsable del papel y la importancia de ahorrar agua y adoptar buenas prácticas frente al Fenómeno de El Niño.",
+     "metodologia": "Se realizó una charla participativa en la que se compartieron recomendaciones para reducir el consumo de papel y acciones sencillas para el ahorro y cuidado de los recursos naturales.",
+     "desarrollo": "Se realizó capacitación al personal administrativo de Amalfi S.A. E.S.P. sobre el uso eficiente y ahorro del papel, promoviendo prácticas sencillas para reducir su consumo y evitar desperdicios. También se abordó el Fenómeno de El Niño, sus posibles efectos en el municipio y la importancia de adoptar acciones para el cuidado de los recursos naturales.",
+     "materiales": "Registro fotográfico y Listado de asistencia",
+     "observaciones": "",
+     "num": "05",
+     "fotos": [
+      "fotos_informe/2026-09_05_1.jpg",
+      "fotos_informe/2026-09_05_2.jpg",
+      "fotos_informe/2026-09_05_3.jpg",
+      "fotos_informe/2026-09_05_4.jpg"
+     ]
+    },
+    {
+     "fecha": "15-09-2026",
+     "lugar": "Instalaciones de la Asociación Antena Parabólica",
+     "nombre": "Programa el Magazín",
+     "poblacion": "Comunidad Amalfitana",
+     "metas": "Durante el mes de septiembre del 2026 no se tenía contemplada la participación en el programa, el cual es una actividad de estrategia de intervención y comunicación comunitaria.",
+     "objetivo": "Sensibilizar a la comunidad, a través de los medios de comunicación local, sobre el adecuado manejo de los residuos sólidos, el cuidado del agua y las buenas prácticas para afrontar el Fenómeno de El Niño.",
+     "metodologia": "Se realizó una intervención mediante entrevista en el programa “El Magazín”, donde se compartieron recomendaciones sencillas sobre el manejo de los residuos, el ahorro de agua y las acciones responsables que puede realizar la comunidad.",
+     "desarrollo": "Se realizó participación en el programa “El Magazín” del canal local, como estrategia de divulgación y sensibilización a la comunidad sobre el adecuado manejo de los residuos sólidos. Durante el espacio también se habló sobre el Fenómeno de El Niño, sus efectos y las buenas prácticas que podemos implementar desde el hogar y la comunidad para cuidar el agua y el medio ambiente.",
+     "materiales": "Material audiovisual por parte del canal local A.A.P.A",
+     "observaciones": "El programa permitió llegar a cada vivienda y reforzar mensajes de educación ambiental.",
+     "num": "06",
+     "fotos": [
+      "fotos_informe/2026-09_06_1.jpg",
+      "fotos_informe/2026-09_06_2.jpg"
+     ]
+    },
+    {
+     "fecha": "16-09-2026",
+     "lugar": "Relleno Sanitario",
+     "nombre": "Caminata Ecológica y Visita Guiada",
+     "poblacion": "15 participantes",
+     "metas": "Durante el mes de septiembre del 2026 se contempló la meta de realizar 1 visita guiada al relleno sanitario, de los cuales se realizó 1, es decir que se cumplió con el 100% de lo planificado.",
+     "objetivo": "Sensibilizar a los participantes sobre el manejo adecuado de los residuos sólidos, su aprovechamiento y disposición final, promoviendo prácticas que contribuyan al cuidado del entorno natural.",
+     "metodologia": "Se realizó un recorrido guiado por las instalaciones, explicando de manera sencilla el proceso de manejo y disposición de los residuos. También se presentaron las iniciativas de aprovechamiento de residuos orgánicos y plástico rígido y se realizó la entrega de abono orgánico.",
+     "desarrollo": "Se realizó una Caminata Ecológica y Visita Guiada, en la cual se dio a conocer a los asistentes el proceso que siguen los residuos sólidos desde su recolección hasta su disposición final. También se explicó el aprovechamiento de los residuos orgánicos y del plástico, destacando el proyecto de plástico rígido que se viene desarrollando en las instituciones educativas urbanas y rurales. Durante la visita, se entregó abono orgánico a los asistentes para ser utilizado en huertas, jardines y actividades agrícolas, promoviendo así el aprovechamiento de los residuos orgánicos y prácticas más responsables con el medio ambiente.",
+     "materiales": "Listado de asistencia, Registro fotográfico y Abono orgánico",
+     "observaciones": "La actividad permitió que los participantes conocieran de manera directa el manejo que se da a los residuos y la importancia de aprovechar aquellos materiales que pueden tener un segundo uso. La entrega de abono orgánico permitió reforzar la importancia de aprovechar los residuos y utilizarlos en huertas, jardines y actividades agrícolas.",
+     "num": "07",
+     "fotos": [
+      "fotos_informe/2026-09_07_1.jpg",
+      "fotos_informe/2026-09_07_2.jpg",
+      "fotos_informe/2026-09_07_3.jpg",
+      "fotos_informe/2026-09_07_4.jpg"
+     ]
+    },
+    {
+     "fecha": "14-17-29 de septiembre 2026",
+     "lugar": "Instituciones Educativas Rurales y Urbana (María Auxiliadora, las Ánimas y el Guaico)",
+     "nombre": "Divulgación del proyecto de plástico rígido y fenómeno del niño",
+     "poblacion": "101 estudiantes",
+     "metas": "Durante el mes de septiembre del año 2026, se contempló la meta de realizar 2 divulgación del proyecto de plástico rígido y fenómeno del niño, de los cuales se realizó 4, es decir que se cumplió con el 200% de lo planificado.",
+     "objetivo": "Sensibilizar a los estudiantes sobre el aprovechamiento del plástico rígido, la reducción del consumo innecesario y la importancia de cuidar los recursos naturales y los ecosistemas.",
+     "metodologia": "Se realizó una charla participativa con los estudiantes, utilizando ejemplos sencillos sobre el manejo del plástico, el consumo responsable, el Fenómeno de El Niño y el cuidado de los recursos naturales.",
+     "desarrollo": "En las instituciones educativas María Auxiliadora, Las Ánimas y El Guaico, se realizó una capacitación dirigida a los estudiantes sobre el proyecto de plástico rígido y el Fenómeno de El Niño. Durante la actividad se habló sobre la importancia de aprovechar y dar un buen manejo a los residuos plásticos, reducir el consumo innecesario y adoptar hábitos más responsables. También se resaltó la importancia de cuidar los recursos naturales y proteger los diferentes ecosistemas.",
+     "materiales": "Listado de asistencia y Registro fotográfico",
+     "observaciones": "Los estudiantes participaron activamente en la actividad y mostraron interés por conocer alternativas para aprovechar los residuos plásticos y contribuir al cuidado del medio ambiente.",
+     "num": "08",
+     "fotos": [
+      "fotos_informe/2026-09_08_1.jpg",
+      "fotos_informe/2026-09_08_2.jpg",
+      "fotos_informe/2026-09_08_3.jpg",
+      "fotos_informe/2026-09_08_4.jpg"
+     ]
+    },
+    {
+     "fecha": "18-09-2026",
+     "lugar": "Sector Villa Delfina",
+     "nombre": "Cine al barrio",
+     "poblacion": "31 asistentes",
+     "metas": "Durante el mes de septiembre del año 2026, se contempló la meta de realizar 1 cine al barrio, de los cuales se realizó 1, es decir que se cumplió con el 100% de lo planificado.",
+     "objetivo": "Generar un espacio de integración y aprendizaje para la comunidad de Villa Delfina, utilizando actividades recreativas y el cine como herramientas para promover el cuidado del agua, la naturaleza y los ecosistemas.",
+     "metodologia": "Se inició con actividades de pintura y rompecabezas con los niños y niñas, relacionadas con el tema ambiental. Posteriormente, se realizó la proyección de Moana 2,",
+     "desarrollo": "En el sector Villa Delfina se realizó la actividad “Cine al Barrio”, dirigida a niños, niñas, jóvenes y adultos de la comunidad. Antes de iniciar la película, se desarrollaron actividades de pintura y rompecabezas con los niños, creando un espacio de aprendizaje y participación. Posteriormente, se realizó la proyección de la película Moana 2, la cual permitió reforzar un mensaje ambiental relacionado con la importancia de cuidar el agua, proteger el mar, respetar la naturaleza y cuidar los ecosistemas, resaltando que nuestras acciones pueden contribuir a proteger los recursos naturales.",
+     "materiales": "Rompecabezas, Formatos de pintura, Listados de asistencia, Registro fotográfico y Película",
+     "observaciones": "La actividad contó con la participación de niños, niñas, jóvenes y adultos de la comunidad, quienes participaron activamente en las actividades realizadas. La combinación de juegos, pintura y cine permitió transmitir el mensaje ambiental de una manera sencilla, entretenida y cercana a la comunidad.",
+     "num": "09",
+     "fotos": [
+      "fotos_informe/2026-09_09_1.jpg",
+      "fotos_informe/2026-09_09_2.jpg"
+     ]
+    },
+    {
+     "fecha": "23 de septiembre de 2026",
+     "lugar": "Universidad de Antioquia",
+     "nombre": "Capacitación a entidades públicas y privadas en el adecuado manejo de los residuos sólidos",
+     "poblacion": "30 asistentes",
+     "metas": "En el mes de septiembre se contempló la meta de realizar 1 Capacitación a entidades públicas y privadas, de los cuales se realizó 1, es decir que se cumplió con el 100% de lo planificado",
+     "objetivo": "Sensibilizar a los comerciantes sobre la importancia de realizar un adecuado manejo de los residuos sólidos generados en sus establecimientos y promover buenas prácticas ambientales.",
+     "metodologia": "Se realizó charla educativa y participativa con la corporación Corantioquia quien fue la entidad que convocaba",
+     "desarrollo": "Se realizó capacitación a comerciantes del municipio, entre ellos barberos y centros estéticos, sobre el adecuado manejo y disposición de los residuos sólidos generados en sus establecimientos. Durante la actividad se brindaron recomendaciones para separar, almacenar y presentar correctamente los residuos, así como para mantener los espacios limpios y evitar la generación de puntos críticos. Capacitación impartida por la ingeniera Ambiental.",
+     "materiales": "Listado de asistencia y Registro fotográfico",
+     "observaciones": "Se evidenció buena disposición por parte de los comerciantes para recibir la información y mejorar el manejo de los residuos.",
+     "num": "10",
+     "fotos": [
+      "fotos_informe/2026-09_10_1.jpg",
+      "fotos_informe/2026-09_10_2.jpg"
+     ]
+    },
+    {
+     "fecha": "25-09-2026",
+     "lugar": "Vereda la Manguita",
+     "nombre": "Descentralización de servicios",
+     "poblacion": "142 asistentes",
+     "metas": "Para el mes de septiembre no se tenía contemplada la participación en la actividad de descentralización de servicios. Sin embargo, se asistió a la convocatoria y se cumplió con la actividad propuesta, brindando el apoyo requerido durante la jornada.",
+     "objetivo": "Socializar con la comunidad los diferentes servicios que presta Amalfi S.A. E.S.P., promoviendo el adecuado manejo y clasificación de los residuos sólidos y fortaleciendo el cuidado de los recursos naturales frente a los efectos del cambio climático y el Fenómeno de El Niño.",
+     "metodologia": "Se realizó una jornada de atención y socialización con la comunidad, mediante charlas y diálogo directo con los asistentes, brindando información sobre los servicios de la empresa.",
+     "desarrollo": "Durante la jornada de descentralización de servicios, actividad propuesta por la Administración Municipal, se socializaron los diferentes servicios que presta Amalfi S.A. E.S.P., entre ellos el servicio de recolección rural. También se habló sobre la importancia de clasificar adecuadamente los residuos sólidos y presentarlos de manera correcta para facilitar su recolección y aprovechamiento. Asimismo, se abordaron las afectaciones del cambio climático y algunos fenómenos naturales, como el Fenómeno de El Niño, resaltando la importancia de adoptar buenas prácticas para el cuidado de los recursos naturales. Como parte de la actividad, se realizó la entrega de bolsas ecológicas a los asistentes, como estrategia para promover su uso y contribuir a disminuir el consumo de bolsas plásticas.",
+     "materiales": "Listados de asistencia, Registro fotográfico y Bolsas ecológicas",
+     "observaciones": "Durante la jornada se atendieron 142 personas de diferentes veredas pertenecientes al núcleo zonal de la vereda La Manguita. Se contó con una participación activa de la comunidad, permitiendo resolver inquietudes y reforzar conocimientos sobre los servicios de la empresa y el adecuado manejo de los residuos sólidos.",
+     "num": "11",
+     "fotos": [
+      "fotos_informe/2026-09_11_1.jpg",
+      "fotos_informe/2026-09_11_2.jpg"
+     ]
+    },
+    {
+     "fecha": "Mes de septiembre 2026",
+     "lugar": "Instituciones Educativas: Presbítero Gerardo Montoya, Montebello, San Miguel y Arenas Blancas",
+     "nombre": "Recolección de plástico rígido",
+     "poblacion": "N/A",
+     "metas": "Durante el mes de septiembre del año 2026, se contempló la meta de realizar la recogida de plástico rígido en las I.E, de los cuales se cumplió con el 100% de lo programado.",
+     "objetivo": "Promover en las instituciones educativas la correcta separación y recolección del plástico rígido, fortaleciendo la cultura del reciclaje y el aprovechamiento de los residuos para contribuir al cuidado y protección del medio ambiente.",
+     "metodologia": "Recolección y peso del plástico recolectado",
+     "desarrollo": "La empresa Amalfi S.A. E.S.P. ha lanzado una iniciativa en las instituciones educativas para promover la correcta separación y recolección del plástico rígido generado en estos lugares. Este proyecto busca fomentar una cultura de reciclaje y una mayor conciencia ambiental, contribuyendo así a la sostenibilidad y al cuidado del entorno. Durante el mes de septiembre, se realizó la recolección de plástico rígido en las instituciones educativas Presbítero Gerardo Montoya, Montebello, San Miguel y Arenas Blancas, logrando recolectar un total de 172 kg de plástico rígido. Esta actividad contribuye al aprovechamiento de estos residuos y evita que sean dispuestos de manera inadecuada.",
+     "materiales": "Registro fotográfico",
+     "observaciones": "",
+     "num": "12",
+     "fotos": [
+      "fotos_informe/2026-09_12_1.jpg",
+      "fotos_informe/2026-09_12_2.jpg"
+     ]
+    }
+   ]
+  }
+ },
+ "personasPorMes": {
+  "2026-01": 112,
+  "2026-02": 102,
+  "2026-03": 110,
+  "2026-04": 142,
+  "2026-05": 532,
+  "2026-06": 153,
+  "2026-07": 319,
+  "2026-08": 111,
+  "2026-09": 390
+ },
+ "recipientesPorMes": {
+  "2026-01": 2,
+  "2026-02": 0,
+  "2026-03": 0,
+  "2026-04": 1,
+  "2026-05": 0,
+  "2026-06": 16,
+  "2026-07": 21,
+  "2026-08": 22,
+  "2026-09": 0
+ }
+}

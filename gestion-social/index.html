@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tablero de gestión social — Amalfi S.A. E.S.P.</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="social.css">
+</head>
+<body>
+<div class="lx" id="lx-dash">
+  <header class="lx-hd">
+    <img class="lx-logo" src="assets/logo.png" alt="Amalfi SA ESP, por su bienestar">
+    <div>
+      <h1>Tablero de gestión social</h1>
+      <p class="lx-take" id="take">Cargando datos…</p>
+    </div>
+  </header>
+  <div class="lx-swoosh" aria-hidden="true"></div>
+  <div class="lx-tabs" role="tablist" id="tabs"></div>
+  <div class="lx-bar lx-gbar">
+    <label>Mes<select id="f-mes" aria-label="Mes"></select></label>
+    <button class="lx-btn sg-descarga" id="btn-informe" type="button">Descargar informe del mes (Word)</button>
+    <span class="lx-fnote" id="f-fuente"></span>
+  </div>
+
+  <section class="lx-page" data-page="resumen">
+    <div class="lx-kpis" id="kpis"></div>
+    <div class="lx-grid">
+      <section class="lx-card"><h2>Cumplimiento de metas del mes</h2><p class="lx-note">Actividades ejecutadas frente a las programadas.</p><div id="res-metas"></div></section>
+      <section class="lx-card"><h2>Personas intervenidas por mes</h2><p class="lx-note">Consolidado del año.</p><div id="res-personas"></div></section>
+    </div>
+  </section>
+
+  <section class="lx-page" data-page="metas" hidden>
+    <div class="lx-kpis" id="kpis-metas"></div>
+    <section class="lx-card sg-bloque"><h2>Meta y ejecución por actividad</h2><div class="lx-tablebox"><table class="lx-t" id="tb-metas"></table></div></section>
+    <section class="lx-card sg-bloque"><h2>Porcentaje de cumplimiento</h2><div id="g-metas"></div></section>
+  </section>
+
+  <section class="lx-page" data-page="personas" hidden>
+    <div class="lx-kpis" id="kpis-personas"></div>
+    <div class="lx-grid">
+      <section class="lx-card"><h2>Personas por actividad</h2><div id="g-per-act"></div></section>
+      <section class="lx-card"><h2>Consolidado mensual</h2><div id="g-per-mes"></div></section>
+    </div>
+    <section class="lx-card sg-bloque"><h2>Personas intervenidas en el mes</h2><div class="lx-tablebox"><table class="lx-t" id="tb-personas"></table></div></section>
+  </section>
+
+  <section class="lx-page" data-page="aprovechamiento" hidden>
+    <div class="lx-kpis" id="kpis-apro"></div>
+    <div class="lx-grid">
+      <section class="lx-card"><h2>Recipientes entregados por mes</h2><p class="lx-note">Recipientes plásticos para la separación de residuos.</p><div id="g-reci"></div></section>
+      <section class="lx-card"><h2>Material recolectado por mes</h2><p class="lx-note">Kilogramos de plástico rígido y material de jornadas.</p><div id="g-kg"></div></section>
+    </div>
+  </section>
+
+  <section class="lx-page" data-page="registro" hidden>
+    <div class="lx-kpis" id="kpis-app"></div>
+    <section class="lx-card sg-bloque"><h2>Actividades registradas en la aplicación</h2><div class="lx-tablebox"><table class="lx-t" id="tb-app"></table></div></section>
+  </section>
+
+  <section class="lx-page" data-page="fotos" hidden>
+    <section class="lx-card sg-bloque"><h2>Registro fotográfico de actividades</h2><div class="lx-gal sg-gal" id="gal"></div></section>
+  </section>
+
+  <p class="lx-foot" id="foot">Fuentes: aplicación Gestión Social e Informe de Gestión de Amalfi S.A. E.S.P.</p>
+  <div class="lx-lb" id="lb" hidden role="dialog" aria-label="Foto ampliada"><img id="lb-img" alt=""><div class="cap" id="lb-cap"></div><div class="nav"><button type="button" id="lb-x">Cerrar</button></div></div>
+</div>
+<script src="config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="descarga.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
